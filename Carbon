@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Máy tính Dấu chân Carbon</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      color: #222;
+      padding: 20px;
+    }
+    h1 {
+      color: #2b7a4b;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2b7a4b;
+      color: white;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button: hover {
+      background: #256c42;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2b7a4b;
+    }
+</style>
+</head>
+<body>
+
+  <h1>🌱 Máy tính Dấu chân Carbon</h1>
+
+  <div class="box">
+    <label>Phương tiện di chuyển</label>
+    <select id="transport">
+      <option value="car">Ô tô</option>
+      <option value="motorbike">Xe máy</option>
+      <option value="bus">Xe buýt</option>
+      <option value="bike">Xe đạp / Đi bộ</option>
+    </select>
+
+    <label>Quãng đường mỗi ngày (km)</label>
+    <input type="number" id="distance" value="10">
+
+    <label>Số giờ dùng điện mỗi ngày</label>
+    <input type="number" id="electric" value="5">
+
+    <label>Chế độ ăn uống</label>
+    <select id="diet">
+      <option value="mixed">Bình thường</option>
+      <option value="meat">Nhiều thịt</option>
+      <option value="vegan">Ăn chay</option>
+    </select>
+
+    <button onclick="calculate()">Tính toán</button>
+
+    <div id="result">Kết quả: —</div>
+  </div>
+<script>
+    function calculate() {
+      // Hệ số phát thải (đơn giản, ước tính)
+      const factors = {
+        transport: {car: 0.19, motorbike: 0.10, bus: 0.08, bike: 0},
+        electric: 0.45,  // kg CO2 mỗi kWh
+        diet: {mixed: 1.5, meat: 3.0, vegan: 0.5}
+      };
+
+      // Lấy dữ liệu người dùng
+      const transport = document.getElementById("transport").value;
+      const distance = parseFloat(document.getElementById("distance").value);
+      const electric = parseFloat(document.getElementById("electric").value);
+      const diet = document.getElementById("diet").value;
+
+      // Tính lượng CO2 (kg/ngày)
+      const co2_transport = factors.transport[transport] * distance;
+      const co2_electric = factors.electric * electric;
+      const co2_diet = factors.diet[diet];
+
+      const total = co2_transport + co2_electric + co2_diet;
+
+      document.getElementById("result").innerText =
+        "Kết quả: " + total.toFixed(2) + " kg CO₂/ngày";
+    }
+  </script>
+</body>
+</html>
